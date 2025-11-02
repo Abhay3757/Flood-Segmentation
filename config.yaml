@@ -1,0 +1,88 @@
+# Configuration for SEN1Floods11 Preprocessing Pipeline
+
+# Dataset Configuration
+dataset:
+  root_dir: "sen1floods_dataset_s1"
+  image_dir: "images"
+  label_dir: "labels"
+  output_dir: "preprocessed_data"
+  
+  # Data splits (train/val/test)
+  splits:
+    train: 0.70
+    val: 0.15
+    test: 0.15
+
+# Preprocessing Configuration
+preprocessing:
+  # Lee Filter for speckle reduction
+  lee_filter:
+    enabled: true
+    window_size: 7
+  
+  # Clipping and scaling
+  clip_min: -25.0  # dB
+  clip_max: 0.0    # dB
+  
+  # Target image size
+  target_size:
+    height: 512
+    width: 512
+  
+  # Normalization method: 'zscore' or 'minmax'
+  normalize_method: "zscore"
+  
+  # Whether to compute statistics from training set
+  compute_stats: true
+  stats_sample_size: 100
+
+# Data Augmentation Configuration (training only)
+augmentation:
+  enabled: true
+  
+  # Geometric transformations
+  horizontal_flip:
+    enabled: true
+    prob: 0.5
+  
+  vertical_flip:
+    enabled: true
+    prob: 0.5
+  
+  rotation:
+    enabled: true
+    limit: 20  # degrees
+    prob: 0.7
+  
+  shift_scale_rotate:
+    enabled: true
+    shift_limit: 0.05
+    scale_limit: 0.1
+    prob: 0.3
+  
+  # Noise augmentation
+  gaussian_noise:
+    enabled: true
+    std: 0.01
+    prob: 0.3
+
+# DataLoader Configuration
+dataloader:
+  batch_size: 8
+  num_workers: 4  # Set to 0 on Windows if issues occur
+  pin_memory: true
+  shuffle_train: true
+  drop_last: false
+
+# Logging and Output
+logging:
+  verbose: true
+  save_visualizations: true
+  visualization_dir: "visualizations"
+  save_stats: true
+  stats_file: "dataset_stats.json"
+
+# Hardware Configuration
+hardware:
+  device: "cuda"  # 'cuda' or 'cpu'
+  seed: 42
